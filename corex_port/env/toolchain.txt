@@ -1,0 +1,18 @@
+# raft CoreX migration env snapshot
+Tue Jul 28 19:53:28 CST 2026
+
+## clang++
+clang version 22.1.0git (4.5.0.20260630 a526c4d94919b0feb06f49a88a749e075a7f5cf3)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/local/corex-4.5.0/bin
+
+## cmake (corex)
+cmake version 3.31.8+corex.4.5.0.20260630
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+## uname
+Linux 9385fb777213 6.8.0-53-generic #55-Ubuntu SMP PREEMPT_DYNAMIC Fri Jan 17 15:37:52 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+## CUDA_VISIBLE_DEVICES=1

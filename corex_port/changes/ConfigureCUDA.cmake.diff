@@ -1,0 +1,83 @@
+diff --git a/cpp/cmake/modules/ConfigureCUDA.cmake b/cpp/cmake/modules/ConfigureCUDA.cmake
+index 18fc301..6642ace 100644
+--- a/cpp/cmake/modules/ConfigureCUDA.cmake
++++ b/cpp/cmake/modules/ConfigureCUDA.cmake
+@@ -5,11 +5,26 @@
+ # cmake-format: on
+ # =============================================================================
+ 
++# CoreX / Iluvatar (ivcore11) uses a clang-based CUDA compiler ("-x ivcore") that
++# does NOT accept the nvcc-only driver flags (`-Xcompiler`, `--expt-extended-lambda`,
++# `--expt-relaxed-constexpr`, `-Xptxas`, `-Xfatbin`, `-lineinfo`, `-G`). These edits
++# are fully guarded behind the ILUVATAR compiler id so the upstream NVIDIA/nvcc path
++# is byte-for-byte unchanged. See corex_port/ for the migration notes.
++set(_RAFT_CUDA_ILUVATAR OFF)
++if(CMAKE_CUDA_COMPILER_ID STREQUAL "ILUVATAR")
++  set(_RAFT_CUDA_ILUVATAR ON)
++endif()
++
+ if(DISABLE_DEPRECATION_WARNINGS)
+   list(APPEND RAFT_CXX_FLAGS -Wno-deprecated-declarations -DRAFT_HIDE_DEPRECATION_WARNINGS)
+-  list(APPEND RAFT_CUDA_FLAGS -Xcompiler=-Wno-deprecated-declarations
+-       -DRAFT_HIDE_DEPRECATION_WARNINGS
+-  )
++  if(_RAFT_CUDA_ILUVATAR)
++    # clang is both host and device compiler here: pass the warning flag directly.
++    list(APPEND RAFT_CUDA_FLAGS -Wno-deprecated-declarations -DRAFT_HIDE_DEPRECATION_WARNINGS)
++  else()
++    list(APPEND RAFT_CUDA_FLAGS -Xcompiler=-Wno-deprecated-declarations
++         -DRAFT_HIDE_DEPRECATION_WARNINGS
++    )
++  endif()
+ endif()
+ 
+ # Be very strict when compiling with GCC as host compiler (and thus more lenient when compiling with
+@@ -26,12 +41,20 @@ if(CUDA_LOG_COMPILE_TIME)
+   list(APPEND RAFT_CUDA_FLAGS "--time=nvcc_compile_log.csv")
+ endif()
+ 
+-list(APPEND RAFT_CUDA_FLAGS --expt-extended-lambda --expt-relaxed-constexpr)
++if(_RAFT_CUDA_ILUVATAR)
++  # clang-CUDA enables extended/relaxed device lambdas & constexpr by default;
++  # the nvcc `--expt-*` switches are unknown to it. Fatbin compression is an
++  # nvcc/-Xfatbin feature and is skipped on ivcore11.
++else()
++  list(APPEND RAFT_CUDA_FLAGS --expt-extended-lambda --expt-relaxed-constexpr)
++endif()
+ list(APPEND RAFT_CXX_FLAGS "-DCUDA_API_PER_THREAD_DEFAULT_STREAM")
+ list(APPEND RAFT_CUDA_FLAGS "-DCUDA_API_PER_THREAD_DEFAULT_STREAM")
+-# make sure we produce smallest binary size
+-include(${rapids-cmake-dir}/cuda/enable_fatbin_compression.cmake)
+-rapids_cuda_enable_fatbin_compression(VARIABLE RAFT_CUDA_FLAGS TUNE_FOR rapids)
++if(NOT _RAFT_CUDA_ILUVATAR)
++  # make sure we produce smallest binary size
++  include(${rapids-cmake-dir}/cuda/enable_fatbin_compression.cmake)
++  rapids_cuda_enable_fatbin_compression(VARIABLE RAFT_CUDA_FLAGS TUNE_FOR rapids)
++endif()
+ 
+ # Option to enable line info in CUDA device compilation to allow introspection when profiling /
+ # memchecking
+@@ -40,12 +63,20 @@ if(CUDA_ENABLE_LINEINFO)
+ endif()
+ 
+ if(OpenMP_FOUND)
+-  list(APPEND RAFT_CUDA_FLAGS -Xcompiler=${OpenMP_CXX_FLAGS})
++  if(_RAFT_CUDA_ILUVATAR)
++    list(APPEND RAFT_CUDA_FLAGS ${OpenMP_CXX_FLAGS})
++  else()
++    list(APPEND RAFT_CUDA_FLAGS -Xcompiler=${OpenMP_CXX_FLAGS})
++  endif()
+ endif()
+ 
+ # Debug options
+ if(CMAKE_BUILD_TYPE MATCHES Debug)
+   message(VERBOSE "RAFT: Building with debugging flags")
+-  list(APPEND RAFT_CUDA_FLAGS -G -Xcompiler=-rdynamic)
+-  list(APPEND RAFT_CUDA_FLAGS -Xptxas --suppress-stack-size-warning)
++  if(_RAFT_CUDA_ILUVATAR)
++    list(APPEND RAFT_CUDA_FLAGS -g -rdynamic)
++  else()
++    list(APPEND RAFT_CUDA_FLAGS -G -Xcompiler=-rdynamic)
++    list(APPEND RAFT_CUDA_FLAGS -Xptxas --suppress-stack-size-warning)
++  endif()
+ endif()

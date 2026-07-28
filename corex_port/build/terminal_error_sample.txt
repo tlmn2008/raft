@@ -1,0 +1,14 @@
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:1026:12: error: no member named 'CU_TENSOR_MAP_DATA_TYPE_FLOAT16' in the global namespace
+ 1026 |     case ::CU_TENSOR_MAP_DATA_TYPE_FLOAT16:
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:1032:12: error: no member named 'CU_TENSOR_MAP_DATA_TYPE_INT32' in the global namespace
+ 1032 |     case ::CU_TENSOR_MAP_DATA_TYPE_INT32:
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:1033:12: error: no member named 'CU_TENSOR_MAP_DATA_TYPE_UINT32' in the global namespace
+ 1033 |     case ::CU_TENSOR_MAP_DATA_TYPE_UINT32:
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:1034:12: error: no member named 'CU_TENSOR_MAP_DATA_TYPE_FLOAT32' in the global namespace
+ 1034 |     case ::CU_TENSOR_MAP_DATA_TYPE_FLOAT32:
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:1035:12: error: no member named 'CU_TENSOR_MAP_DATA_TYPE_FLOAT32_FTZ' in the global namespace

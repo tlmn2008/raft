@@ -1,0 +1,32 @@
+-- Fetching rapids-cmake from https://github.com/rapidsai/rapids-cmake/archive/refs/heads/main.zip
+-- Found OpenMP_CXX: -fopenmp=libomp (found version "5.1")
+-- Found OpenMP_CUDA: -fopenmp
+-- Found OpenMP: TRUE (found version "5.1")
+-- CPM: Adding package rapids_logger@0.2.3 (0.2.3)
+-- CPM: Adding package spdlog@1.14.1 (v1.14.1)
+-- Build spdlog: 1.14.1
+-- Build type: Release
+-- CPM: Adding package CCCL@3.4.1 (3.4.1)
+-- Finding CCCL components: Thrust;CUB;libcudacxx
+-- Found CUB: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/cub/cub-config.cmake (found suitable version "3.4.1.0", minimum required is "3.4.1.0")
+-- Found libcudacxx: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/libcudacxx-config.cmake (found suitable exact version "3.4.1.0")
+-- Found Thrust: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/thrust/thrust-config.cmake (found suitable exact version "3.4.1.0")
+-- Found CCCL: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/cccl/cccl-config.cmake (found version "3.4.1.0")
+-- Found libcudacxx: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/libcudacxx-config.cmake (found version "3.4.1.0")
+-- Found CUB: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/cub/cub-config.cmake (found version "3.4.1.0")
+-- Found Thrust: /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/thrust/thrust-config.cmake (found version "3.4.1.0")
+-- CPM: Adding package rmm@26.10 (main)
+-- Fetching rapids-cmake from https://github.com/rapidsai/rapids-cmake/archive/refs/heads/main.ziparchive/refs/heads/main.zip
+-- RMM: RMM_LOGGING_LEVEL = 'INFO'
+-- CPM: Using local package rapids_logger@0.2.3
+-- CPM: Adding package nvtx3@3.2.0 (3.2.0)
+-- The C compiler identification is Clang 22.1.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/corex/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- CPM: Adding package GTest@1.16.0 (1.16.0)
+-- Configuring done (28.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/repos/raft/cpp/build

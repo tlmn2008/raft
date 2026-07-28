@@ -1,0 +1,48 @@
+{
+  "repo": "raft",
+  "target": "Iluvatar CoreX ivcore11 (BI-V150)",
+  "toolchain": {
+    "cuda_compiler": "/usr/local/corex/bin/clang++ (clang 22.1.0, ILUVATAR, -x ivcore, --cuda-gpu-arch=ivcore11)",
+    "cmake": "4.4.0 (user-space, with ported CoreX ILUVATAR CUDA modules) — corex cmake 3.31.8 rejected by raft cmake_minimum_required(4.0)",
+    "cuda_toolkit_detected": "CUDAToolkit 10.2.89 (/usr/local/corex, CUDA_VERSION=10020)",
+    "cccl_fetched": "CCCL 3.4.1 (Thrust/CUB/libcudacxx 3.4.1, via rapids-cpm)",
+    "rmm": "26.10 (main)",
+    "gtest": "1.16.0"
+  },
+  "note": "tests_* 指标不含编译单元；本文件仅记录编译面。测试运行结果见 ../test/test_summary.json。",
+  "surface": {
+    "third_party_dep_TUs_compiled": 41,
+    "raft_test_source_TUs_total": 179,
+    "raft_test_source_TUs_compiled": 12,
+    "raft_test_source_TUs_failed": 167,
+    "raft_compiled_lib_TUs_total": 10,
+    "raft_compiled_lib_TUs_compiled": 0,
+    "raft_compiled_lib_TUs_failed": 10,
+    "test_executables_expected": 16,
+    "test_executables_linked": 0
+  },
+  "compiled_ok_examples": [
+    "tests/.../core/span.cpp.o",
+    "tests/.../core/allocation_tracking.cpp.o",
+    "tests/.../core/handle.cpp.o",
+    "spdlog, fmt, gtest, gmock, rapids_logger (third-party deps)"
+  ],
+  "failure_classes": {
+    "workaround_able_nvcc_flags": {
+      "status": "resolved",
+      "errors_before_fix": 150,
+      "errors_after_fix": 0,
+      "detail": "corex clang 不识别 nvcc 专用 flag：--expt-extended-lambda / --expt-relaxed-constexpr / -Xcompiler=... / -Xptxas / -Xfatbin。已在 cpp/cmake/modules/ConfigureCUDA.cmake 用 CMAKE_CUDA_COMPILER_ID STREQUAL ILUVATAR 条件保护修复，NVIDIA 路径不变。"
+    },
+    "terminal_cccl_cuda12": {
+      "status": "terminal",
+      "error_occurrences": 3932,
+      "detail": "CCCL 3.4.1 (raft 26.10 强依赖) 无条件使用 CUDA 12+ driver/runtime API：CUtensorMap / CU_TENSOR_MAP_DATA_TYPE_* / cuTensorMapEncodeTiled / cuLibraryGetGlobal / cuLibraryGetManaged / CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE / CU_EVENT_WAIT_DEFAULT / __cvta_generic_to_shared 等，corex CUDA 10.2 头文件中完全不存在。经 CUtensorMap shim 探针验证仍级联出上述整片 CUDA 12 符号，非局部可补。",
+      "evidence": [
+        "terminal_error_sample.txt",
+        "cccl_cuda12_cascade_after_shim.txt",
+        "compile_after_flagfix.log"
+      ]
+    }
+  }
+}

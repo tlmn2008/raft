@@ -1,0 +1,107 @@
+############################################################
+# raft C++ 测试运行日志 (Iluvatar CoreX ivcore11 / BI-V150 GPU1)
+# 生成时间: 2026-07-28T13:17:48Z
+# CUDA_VISIBLE_DEVICES=1
+############################################################
+
+==== ctest -N (已注册测试目标清单) ====
+Test project /home/repos/raft/cpp/build
+Could not find executable /home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+Looked in the following places:
+/home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+  Test  #1: generate_resource_spec
+  Test  #2: CORE_TEST
+  Test  #3: CORE_TEST_NOCUDA
+  Test  #4: EXT_HEADERS_TEST_COMPILED_EXPLICIT
+  Test  #5: EXT_HEADERS_TEST_COMPILED_IMPLICIT
+  Test  #6: EXT_HEADERS_TEST_IMPLICIT
+  Test  #7: LABEL_TEST
+  Test  #8: LINALG_TEST
+  Test  #9: MATRIX_TEST
+  Test #10: MATRIX_SELECT_TEST
+  Test #11: MATRIX_SELECT_LARGE_TEST
+  Test #12: RANDOM_TEST
+  Test #13: SOLVERS_TEST
+  Test #14: SPARSE_TEST
+  Test #15: STATS_TEST
+  Test #16: UTILS_TEST
+
+Total Tests: 16
+
+==== 实测尝试运行 ctest --output-on-failure ====
+Test project /home/repos/raft/cpp/build
+      Start  1: generate_resource_spec
+Could not find executable /home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+Looked in the following places:
+/home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+/home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Release/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Debug/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/MinSizeRel/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/RelWithDebInfo/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Deployment/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+home/repos/raft/cpp/build/rapids-cmake/Development/generate_ctest_json
+Unable to find executable: /home/repos/raft/cpp/build/rapids-cmake/generate_ctest_json
+ 1/16 Test  #1: generate_resource_spec ...............***Not Run   0.00 sec
+Could not read/parse resource spec file /home/repos/raft/cpp/build/resource_spec.json:
+File not found: /home/repos/raft/cpp/build/resource_spec.json
+      Start  2: CORE_TEST
+Failed test dependencies: generate_resource_spec
+ 2/16 Test  #2: CORE_TEST ............................***Not Run   0.00 sec
+      Start  3: CORE_TEST_NOCUDA
+
+==== 结论 ====
+test_executables_linked = 0；无任何测试可执行文件产生。
+根因: terminal 阻塞 cccl-3.4.1-requires-cuda12 —— raft 26.10 依赖 CCCL 3.4.1，
+无条件使用 CUDA 12+ driver API (CUtensorMap / cuTensorMapEncodeTiled / cuLibraryGetGlobal /
+__cvta_generic_to_shared 等)，而 CoreX 为 CUDA 10.2 (CUDA_VERSION=10020)，头文件中不存在这些符号。
+编译期报错约 3932 处，16 个测试目标全部无法链接。
+tests_run=0, tests_passed=0, tests_failed=0, tests_skipped=0 (见 test_summary.json)。
+编译面证据: ../build/compile_surface.json / compile_after_flagfix.log。

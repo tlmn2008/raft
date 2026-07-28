@@ -1,0 +1,30 @@
+In file included from /home/repos/raft/cpp/tests/core/seive.cu:6:
+In file included from /home/repos/raft/cpp/include/raft/util/seive.hpp:8:
+In file included from /home/repos/raft/cpp/include/raft/util/cuda_utils.cuh:22:
+In file included from /home/repos/raft/cpp/include/raft/util/reduction.cuh:11:
+In file included from /home/repos/raft/cpp/include/raft/util/cudart_utils.hpp:12:
+In file included from /home/repos/raft/cpp/build/_deps/rmm-src/cpp/include/rmm/cuda_stream_view.hpp:8:
+In file included from /home/repos/raft/cpp/build/_deps/rmm-src/cpp/include/rmm/detail/export.hpp:10:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/version:14:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/version:14:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/detail/__config:14:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/__internal/atomic.h:13:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__cccl_config:14:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/__cccl/architecture.h:14:
+/home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/__cccl/compiler.h:180:4: error: "CUDA versions below 12 are not supported." "Define CCCL_IGNORE_DEPRECATED_CUDA_BELOW_12 to suppress this message."
+  180 | #  error "CUDA versions below 12 are not supported." \
+      |    ^
+In file included from /home/repos/raft/cpp/tests/core/seive.cu:6:
+In file included from /home/repos/raft/cpp/include/raft/util/seive.hpp:8:
+In file included from /home/repos/raft/cpp/include/raft/util/cuda_utils.cuh:22:
+In file included from /home/repos/raft/cpp/include/raft/util/reduction.cuh:11:
+In file included from /home/repos/raft/cpp/include/raft/util/cudart_utils.hpp:12:
+In file included from /home/repos/raft/cpp/build/_deps/rmm-src/cpp/include/rmm/cuda_stream_view.hpp:10:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/stream_ref:56:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__stream/get_stream.h:26:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__stream/stream_ref.h:26:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__device/device_ref.h:26:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/__driver/driver_api.h:27:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/__bit/bit_cast.h:27:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/cstring:24:
+In file included from /home/repos/raft/cpp/build/_deps/cccl-src/lib/cmake/libcudacxx/../../../libcudacxx/include/cuda/std/__cstring/memcpy.h:24:
