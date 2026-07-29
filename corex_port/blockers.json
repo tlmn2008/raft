@@ -5,52 +5,58 @@
   "blockers": [
     {
       "id": "cmake-min-version-4.0",
-      "title": "raft/rapids-cmake 要求 CMake >= 4.0，CoreX 自带 cmake 为 3.31.8",
       "symptom": "cmake 配置立即失败：`CMake 4.0 or higher is required. You are running version 3.31.8+corex.4.5.0.20260630`。",
-      "category": "build_system",
-      "phase": "host-build",
       "classification": "workaround-able",
       "resolved": true,
+      "category": "build_system",
+      "phase": "host-build",
       "file": "cpp/CMakeLists.txt",
+      "final_verdict": "用移植了 ILUVATAR 模块的 workspace cmake 4.4.0 成功探测 clang++ 为 ILUVATAR CUDA 编译器并完成 raft 全量 configure（含 CPM 拉取 CCCL/RMM/GTest）。属可绕过，已解决。",
       "error_snippet": "CMake 4.0 or higher is required.  You are running version 3.31.8+corex.4.5.0.20260630",
       "evidence": [
         "corex_port/build/configure_attempt1_corexcmake.log"
       ],
       "root_cause": "CoreX SDK 仅提供打了 ILUVATAR-CUDA 补丁的 cmake 3.31.8；rapids-cmake 26.10 的 cmake_minimum_required 硬性要求 4.0，且低版本 cmake 无法满足更高版本的 minimum required。",
       "attempts": [
-        {"action": "pip 用户空间安装 cmake 4.4.0", "result": "resolved"},
-        {"action": "把 pip cmake 整棵拷进 workspace，并把 CoreX 3.31 的 ILUVATAR CUDA 模块(Compiler/ILUVATAR-CUDA.cmake、Clang(-CUDA).cmake、CMakeDetermineCUDACompiler/CompilerId/CompilerABI、Internal/CMakeCUDAFindToolkit、FindOpenMP)移植进去；并给 CMakeCUDAArchitecturesValidate.cmake 补上 ivcore11 白名单", "result": "resolved"}
-      ],
-      "final_verdict": "用移植了 ILUVATAR 模块的 workspace cmake 4.4.0 成功探测 clang++ 为 ILUVATAR CUDA 编译器并完成 raft 全量 configure（含 CPM 拉取 CCCL/RMM/GTest）。属可绕过，已解决。"
+        {
+          "action": "pip 用户空间安装 cmake 4.4.0",
+          "result": "resolved"
+        },
+        {
+          "action": "把 pip cmake 整棵拷进 workspace，并把 CoreX 3.31 的 ILUVATAR CUDA 模块(Compiler/ILUVATAR-CUDA.cmake、Clang(-CUDA).cmake、CMakeDetermineCUDACompiler/CompilerId/CompilerABI、Internal/CMakeCUDAFindToolkit、FindOpenMP)移植进去；并给 CMakeCUDAArchitecturesValidate.cmake 补上 ivcore11 白名单",
+          "result": "resolved"
+        }
+      ]
     },
     {
       "id": "openmp-cxx-not-found",
-      "title": "FindOpenMP 找不到 OpenMP_CXX（CoreX clang 无 libomp/omp.h）",
       "symptom": "configure 失败：`Could NOT find OpenMP_CXX (missing: OpenMP_CXX_FLAGS OpenMP_CXX_LIB_NAMES)`；clang++ -fopenmp 报 `cannot find -lomp`、`omp.h file not found`。",
-      "category": "build_system",
-      "phase": "host-build",
       "classification": "workaround-able",
       "resolved": true,
-      "file": null,
+      "category": "build_system",
+      "phase": "host-build",
+      "final_verdict": "clang++ -fopenmp 可编译运行(threads_sum 正确)，FindOpenMP 探测通过(Found OpenMP 5.1)。属可绕过，已解决，未触碰 /usr/local/corex。",
       "error_snippet": "Could NOT find OpenMP_CXX (missing: OpenMP_CXX_FLAGS OpenMP_CXX_LIB_NAMES)",
       "evidence": [
         "corex_port/build/configure_raft_attempt1.log"
       ],
       "root_cause": "CoreX clang 未随包提供 libomp 开发件（无 omp.h、无 libomp.so 链接符号）。",
       "attempts": [
-        {"action": "系统已装 libomp-dev(llvm-18)，通过 env 暴露其头/库：CPATH=/usr/lib/llvm-18/lib/clang/18/include、LIBRARY_PATH/LD_LIBRARY_PATH=/usr/lib/llvm-18/lib", "result": "resolved"}
-      ],
-      "final_verdict": "clang++ -fopenmp 可编译运行(threads_sum 正确)，FindOpenMP 探测通过(Found OpenMP 5.1)。属可绕过，已解决，未触碰 /usr/local/corex。"
+        {
+          "action": "系统已装 libomp-dev(llvm-18)，通过 env 暴露其头/库：CPATH=/usr/lib/llvm-18/lib/clang/18/include、LIBRARY_PATH/LD_LIBRARY_PATH=/usr/lib/llvm-18/lib",
+          "result": "resolved"
+        }
+      ]
     },
     {
       "id": "nvcc-only-cuda-flags-rejected",
-      "title": "corex clang 拒绝 nvcc 专用编译 flag",
       "symptom": "约 150 个翻译单元编译报 `unknown argument: '--expt-extended-lambda'` / `'--expt-relaxed-constexpr'` / `'-Xcompiler=-Wno-deprecated-declarations'` / `'-Xcompiler=-fopenmp=libomp'`。",
-      "category": "flag_translation",
-      "phase": "host-build",
       "classification": "workaround-able",
       "resolved": true,
+      "category": "flag_translation",
+      "phase": "host-build",
       "file": "cpp/cmake/modules/ConfigureCUDA.cmake",
+      "final_verdict": "改动全部落在 ILUVATAR 分支内，NVIDIA/nvcc 默认路径逐字节不变。重新 configure+编译后 flag 类报错归零(150→0)。属可绕过，已解决；但其背后即为下方 terminal 阻塞。",
       "error_snippet": "clang++: error: unknown argument: '--expt-extended-lambda'",
       "evidence": [
         "corex_port/build/compile.log",
@@ -58,19 +64,21 @@
       ],
       "root_cause": "RAFT_CUDA_FLAGS 无条件塞入 nvcc 专用开关；ivcore11 的 clang(-x ivcore) 前端不识别 -Xcompiler/--expt-*/-Xptxas/-Xfatbin(fatbin 压缩)。clang-CUDA 原生支持 device 扩展 lambda 与 relaxed constexpr，无需这些开关。",
       "attempts": [
-        {"action": "在 ConfigureCUDA.cmake 用 `if(CMAKE_CUDA_COMPILER_ID STREQUAL \"ILUVATAR\")` 条件保护：ivcore11 下去掉 --expt-*、跳过 rapids_cuda_enable_fatbin_compression、把 -Xcompiler=<flag> 改为直接传 <flag>、Debug 用 -g/-rdynamic 替代 -G/-Xptxas", "result": "resolved"}
-      ],
-      "final_verdict": "改动全部落在 ILUVATAR 分支内，NVIDIA/nvcc 默认路径逐字节不变。重新 configure+编译后 flag 类报错归零(150→0)。属可绕过，已解决；但其背后即为下方 terminal 阻塞。"
+        {
+          "action": "在 ConfigureCUDA.cmake 用 `if(CMAKE_CUDA_COMPILER_ID STREQUAL \"ILUVATAR\")` 条件保护：ivcore11 下去掉 --expt-*、跳过 rapids_cuda_enable_fatbin_compression、把 -Xcompiler=<flag> 改为直接传 <flag>、Debug 用 -g/-rdynamic 替代 -G/-Xptxas",
+          "result": "resolved"
+        }
+      ]
     },
     {
       "id": "cccl-3.4.1-requires-cuda12",
-      "title": "raft 26.10 依赖的 CCCL 3.4.1 需要 CUDA 12+ driver/runtime API，CoreX 为 CUDA 10.2",
       "symptom": "去掉 flag 阻塞后，所有含 CCCL/thrust/cub 的 raft 翻译单元编译失败，共约 3932 处报错，典型：`no member named 'CU_TENSOR_MAP_DATA_TYPE_FLOAT16' in the global namespace`（cccl-src/libcudacxx/include/cuda/__driver/driver_api.h）。",
-      "category": "dependency",
-      "phase": "host-build",
       "classification": "terminal",
       "resolved": false,
+      "category": "dependency",
+      "phase": "host-build",
       "file": "cpp/cmake/thirdparty/get_cccl.cmake",
+      "final_verdict": "terminal。需要 CoreX 提供 CUDA 12 代 SDK(或 raft 官方出 CUDA-10.2 兼容分支)方可推进；当前环境无法编译出任何依赖 CCCL 的 raft 目标。",
       "error_snippet": "driver_api.h:1026: no member named 'CU_TENSOR_MAP_DATA_TYPE_FLOAT16' in the global namespace",
       "evidence": [
         "corex_port/build/terminal_error_sample.txt",
@@ -80,32 +88,56 @@
       ],
       "root_cause": "CoreX SDK 头文件 `CUDA_VERSION` = 10020(CUDA 10.2)，且全 include 树无 `CUtensorMap` 类型；CCCL 3.4.1 的最低支持 CTK 为 12.0，其 host/device 代码无条件引用 CUDA 12 driver API：CUtensorMap / CU_TENSOR_MAP_DATA_TYPE_* / cuTensorMapEncodeTiled / CUtensorMapSwizzle/Interleave/L2promotion/FloatOOBfill / cuLibraryGetGlobal / cuLibraryGetManaged / CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE / CU_EVENT_WAIT_DEFAULT / __cvta_generic_to_shared 等。CoreX 自带 Thrust 版本为 1.9.7(THRUST_VERSION=100907)，与 raft 26.10 所需 3.4.1 相差 3 个大版本，无法替代。",
       "attempts": [
-        {"action": "构造最小 CUtensorMap/CUtensorMapDataType shim 头，强制 force-include 到失败 TU 重编", "result": "failed —— 立即级联出 cuTensorMapEncodeTiled、CUtensorMapSwizzle/Interleave/L2promotion/FloatOOBfill、cuLibraryGetGlobal/Managed、CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE、CU_EVENT_WAIT_DEFAULT、__cvta_generic_to_shared、ixdrvGraphKernelNodeSetAttribute 等整片 CUDA 12 符号，非局部可补"},
-        {"action": "评估换用 CoreX 自带 thrust/cub(1.9.7) 或降级 CCCL", "result": "failed —— raft 26.10 源码大量使用 CCCL 3.x API(cuda::std::mdspan、thrust 3.x、cuco)，与 1.9.x/2.x 不兼容；rapids-cpm 亦硬钉 CCCL 3.4.1，无同时满足 raft-26.10 与 CUDA-10.2 的 CCCL 版本"}
+        {
+          "action": "构造最小 CUtensorMap/CUtensorMapDataType shim 头，强制 force-include 到失败 TU 重编",
+          "result": "failed —— 立即级联出 cuTensorMapEncodeTiled、CUtensorMapSwizzle/Interleave/L2promotion/FloatOOBfill、cuLibraryGetGlobal/Managed、CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE、CU_EVENT_WAIT_DEFAULT、__cvta_generic_to_shared、ixdrvGraphKernelNodeSetAttribute 等整片 CUDA 12 符号，非局部可补"
+        },
+        {
+          "action": "评估换用 CoreX 自带 thrust/cub(1.9.7) 或降级 CCCL",
+          "result": "failed —— raft 26.10 源码大量使用 CCCL 3.x API(cuda::std::mdspan、thrust 3.x、cuco)，与 1.9.x/2.x 不兼容；rapids-cpm 亦硬钉 CCCL 3.4.1，无同时满足 raft-26.10 与 CUDA-10.2 的 CCCL 版本"
+        }
       ],
-      "why_terminal": "属工具链代际鸿沟：依赖(CCCL 3.4.1)要求 CUDA 12+ 工具链，而 CoreX SDK 是 CUDA 10.2 且红线1禁止改 /usr/local/corex；给整套 CUDA 12 driver/runtime + TMA 打功能性 shim 在 Volta 级 ivcore11 上既不可行也无法真正运行。非改动 raft 源码所能解决。",
-      "final_verdict": "terminal。需要 CoreX 提供 CUDA 12 代 SDK(或 raft 官方出 CUDA-10.2 兼容分支)方可推进；当前环境无法编译出任何依赖 CCCL 的 raft 目标。",
       "runtime_test_impact": "16 个 ctest 测试目标全部无法链接出可执行文件 → 0 个运行时用例可运行。",
-      "affected_tests": ["CORE_TEST","LINALG_TEST","MATRIX_TEST","MATRIX_SELECT_TEST","MATRIX_SELECT_LARGE_TEST","RANDOM_TEST","SOLVERS_TEST","SPARSE_TEST","STATS_TEST","UTILS_TEST","LABEL_TEST","EXT_HEADERS_TEST_COMPILED_EXPLICIT","EXT_HEADERS_TEST_COMPILED_IMPLICIT","EXT_HEADERS_TEST_IMPLICIT","CORE_TEST_NOCUDA","generate_resource_spec"],
+      "affected_tests": [
+        "CORE_TEST",
+        "LINALG_TEST",
+        "MATRIX_TEST",
+        "MATRIX_SELECT_TEST",
+        "MATRIX_SELECT_LARGE_TEST",
+        "RANDOM_TEST",
+        "SOLVERS_TEST",
+        "SPARSE_TEST",
+        "STATS_TEST",
+        "UTILS_TEST",
+        "LABEL_TEST",
+        "EXT_HEADERS_TEST_COMPILED_EXPLICIT",
+        "EXT_HEADERS_TEST_COMPILED_IMPLICIT",
+        "EXT_HEADERS_TEST_IMPLICIT",
+        "CORE_TEST_NOCUDA",
+        "generate_resource_spec"
+      ],
       "ref": "iluvatar-cuda-base: __cvta_generic_to_shared 未提供 (cvta-address-space)；<cuda/std/complex> 等 CUDA12 子集缺失"
     },
     {
       "id": "fp64-double-instantiation",
-      "title": "raft 显式实例化 double/FP64 模板，ivcore11 无真 FP64",
       "symptom": "raft_objs 目标含 rmat_rectangular_generator_*_double.cu、lanczos_solver_*_double.cu、randomized_svds_double.cu 等 double 实例化 TU。",
-      "category": "precision_fp64",
-      "phase": "host-build",
       "classification": "terminal",
       "resolved": false,
+      "category": "precision_fp64",
+      "phase": "host-build",
       "file": "cpp/CMakeLists.txt",
+      "final_verdict": "从属于主 terminal 阻塞 cccl-3.4.1-requires-cuda12，未能独立验证。",
       "error_snippet": "src/raft_runtime/solver/randomized_svds_double.cu (double 显式实例化)",
-      "evidence": ["corex_port/build/compile_surface.json"],
+      "evidence": [
+        "corex_port/build/compile_surface.json"
+      ],
       "root_cause": "ivcore11 硬件不支持 double/FP64(见红线3)；raft 内核与 runtime 库对 double 做显式模板实例化，且 double 路径与 float 路径在同一 .cu 内并存。",
       "attempts": [
-        {"action": "尝试单独编译 raft_objs 的 double TU", "result": "failed —— 在触达 FP64 语义前，即先被上游 CCCL-CUDA12(terminal) 阻塞，无法推进到 FP64 降级/门控这一步"}
-      ],
-      "why_terminal": "被 cccl-3.4.1-requires-cuda12 完全遮蔽：任何含 CCCL 的 double TU 连编译前端都过不了。即便 CCCL 阻塞解除，FP64 仍需按红线3/5 做平台门控降级；当前不可达，暂记 terminal(次级)。",
-      "final_verdict": "从属于主 terminal 阻塞 cccl-3.4.1-requires-cuda12，未能独立验证。"
+        {
+          "action": "尝试单独编译 raft_objs 的 double TU",
+          "result": "failed —— 在触达 FP64 语义前，即先被上游 CCCL-CUDA12(terminal) 阻塞，无法推进到 FP64 降级/门控这一步"
+        }
+      ]
     }
   ]
 }
