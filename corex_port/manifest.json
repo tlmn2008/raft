@@ -8,16 +8,13 @@
   "migration_finished_at": "2026-07-28T12:20:00Z",
   "sdk_version": "CoreX 4.5.0.20260630",
   "skill_version": "corex-cuda-compatible-migration",
-
   "compile_status": "failed",
   "test_status": "not_attempted",
   "overall_status": "blocked",
-
   "tests_run": 0,
   "tests_passed": 0,
   "tests_failed": 0,
   "tests_skipped": 0,
-
   "summary": "raft 26.10 (RAPIDS 基础算法/原语库) 迁移到 CoreX ivcore11 判定为 blocked。已用真实复现逐一攻克构建系统层的三道 workaround-able 墙：CMake≥4.0(自带 3.31 不满足→用户空间 cmake 4.4 并移植 ILUVATAR 模块)、OpenMP(用 libomp-dev 经 env 暴露)、nvcc 专用 flag(ConfigureCUDA.cmake 条件保护)，从而让 raft 全量 cmake configure 成功、CPM 成功拉取 CCCL/RMM/GTest。但随后命中不可解的 terminal 阻塞：raft 26.10 强依赖 CCCL 3.4.1，其代码无条件使用 CUDA 12+ driver API(CUtensorMap/cuTensorMapEncodeTiled/cuLibraryGetGlobal/__cvta_generic_to_shared 等)，而 CoreX 为 CUDA 10.2、头文件中根本不存在这些符号；红线1 禁改 /usr/local/corex，且不存在同时兼容 raft-26.10 与 CUDA-10.2 的 CCCL 版本(CoreX 自带 Thrust 仅 1.9.7)。16 个 ctest 目标全部无法链接，0 个运行时用例可跑。",
   "key_adaptations": [
     "工具链: 用户空间 pip 装 cmake 4.4.0 并拷入 workspace，移植 CoreX 3.31 的 ILUVATAR CUDA 模块(ILUVATAR-CUDA/Clang(-CUDA)/DetermineCUDACompiler/CompilerId/CompilerABI/CMakeCUDAFindToolkit/FindOpenMP)，补 CMakeCUDAArchitecturesValidate 的 ivcore11 白名单(不落入 raft 仓库，不改 SDK)",
@@ -25,22 +22,11 @@
     "cpp/cmake/modules/ConfigureCUDA.cmake: 用 CMAKE_CUDA_COMPILER_ID STREQUAL ILUVATAR 条件保护，去掉 --expt-extended-lambda/--expt-relaxed-constexpr、跳过 fatbin 压缩、-Xcompiler=<f> 改直传、Debug 用 -g/-rdynamic 替 -G/-Xptxas；NVIDIA 默认路径逐字节不变(flag 类报错 150→0)",
     "最小 CUDA 程序在 GPU1(CUDA_VISIBLE_DEVICES=1)实测运行 rc=0，确认运行链路可用；全程未触碰 GPU0"
   ],
-  "terminal_blockers": [
-    "CCCL 3.4.1(raft 26.10 硬依赖)要求 CUDA 12+ driver/runtime API(CUtensorMap、CU_TENSOR_MAP_DATA_TYPE_*、cuTensorMapEncodeTiled、cuLibraryGetGlobal/Managed、CU_POINTER_ATTRIBUTE_MEMPOOL_HANDLE、CU_EVENT_WAIT_DEFAULT、__cvta_generic_to_shared 等)，CoreX 为 CUDA 10.2 头文件中完全不存在；shim 探针验证为整片级联、非局部可补；无同时兼容 raft-26.10 与 CUDA-10.2 的 CCCL 版本(CoreX 自带 Thrust 1.9.7)。工具链代际鸿沟，红线1 禁改 SDK",
-    "FP64/double 显式模板实例化(rmat/lanczos/randomized_svds 的 *_double.cu)：ivcore11 无真 FP64；被上述 CCCL 墙完全遮蔽，未能独立推进(次级)"
-  ],
-  "workaround_blockers": [
-    "CMake≥4.0 版本墙 → 用户空间 cmake 4.4 + 移植 ILUVATAR 模块(已解决)",
-    "OpenMP_CXX 找不到(无 libomp/omp.h) → libomp-dev + env 暴露(已解决)",
-    "corex clang 拒绝 nvcc 专用 flag(--expt-*/-Xcompiler/-Xptxas/-Xfatbin) → ConfigureCUDA.cmake 条件保护(已解决，flag 报错 150→0)"
-  ],
-
   "upstream_assessment": {
     "upstream_status": "needs_guarding",
     "notes": "已落入仓库 diff 的改动仅 cpp/cmake/modules/ConfigureCUDA.cmake，且全部包在 `if(CMAKE_CUDA_COMPILER_ID STREQUAL \"ILUVATAR\")` 条件分支内，NVIDIA/nvcc 默认路径逐字节不变，原则上可回上游；但需上游先接受 ILUVATAR 作为受支持的 CUDA compiler id 约定，故记 needs_guarding 而非 ready。真正让 raft 跑上 CoreX 的根本前提是 CoreX 提供 CUDA 12 代 SDK(以满足 CCCL 3.4.1)，这属于平台/依赖层面、超出对 raft 源码的适配范围；cmake 工具链移植与 env 暴露 libomp 均在 workspace 完成、不进仓库。"
   },
   "bugfixes": [],
-
   "github": {
     "fork_url": "https://github.com/tlmn2008/raft",
     "branch": "corex-port",
@@ -50,7 +36,6 @@
     "push_status": "success",
     "pushed_at": "2026-07-28T12:20:00Z"
   },
-
   "local_logs": {
     "compile_log": "/home/repos/raft/corex_port/build/compile.log (本地保留，另有 compile_after_flagfix.log / probe_utils_test.log)",
     "test_log": "/home/repos/raft/corex_port/test/test.log (已提交并推送)"

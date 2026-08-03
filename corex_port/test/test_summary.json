@@ -1,14 +1,8 @@
 {
-  "repo": "raft",
-  "target": "Iluvatar CoreX ivcore11 (BI-V150), GPU1",
-  "test_framework": "GoogleTest + ctest",
-  "test_scope": "cpp/tests 全量 16 个 ctest 目标 (CORE/LINALG/MATRIX/MATRIX_SELECT/RANDOM/SOLVERS/SPARSE/STATS/UTILS/LABEL/EXT_HEADERS/CORE_TEST_NOCUDA 等)",
-  "run_command": "ctest --output-on-failure (未能执行：无任何测试可执行文件被链接出来)",
   "tests_run": 0,
   "tests_passed": 0,
   "tests_failed": 0,
   "tests_skipped": 0,
-  "test_status": "blocked",
-  "note": "编译阶段被 terminal 阻塞 cccl-3.4.1-requires-cuda12 拦截：16 个测试目标的 CUDA 翻译单元全部无法编译，0 个测试可执行文件被链接，故 0 个运行时用例真正跑起来(tests_run=0)。编译面(第三方依赖与约 12 个纯 C++ TU 编过)记录在 ../build/compile_surface.json，绝不计入 tests_*。详见 ../blockers.json 与 test.log。",
-  "metrics": []
+  "run_command": "ctest --output-on-failure (未能执行：无任何测试可执行文件被链接出来)",
+  "notes": "repo: raft\ntarget: Iluvatar CoreX ivcore11 (BI-V150), GPU1\ntest_framework: GoogleTest + ctest\ntest_scope: cpp/tests 全量 16 个 ctest 目标 (CORE/LINALG/MATRIX/MATRIX_SELECT/RANDOM/SOLVERS/SPARSE/STATS/UTILS/LABEL/EXT_HEADERS/CORE_TEST_NOCUDA 等)\ntest_status: blocked\nnote: 编译阶段被 terminal 阻塞 cccl-3.4.1-requires-cuda12 拦截：16 个测试目标的 CUDA 翻译单元全部无法编译，0 个测试可执行文件被链接，故 0 个运行时用例真正跑起来(tests_run=0)。编译面(第三方依赖与约 12 个纯 C++ TU 编过)记录在 ../build/compile_surface.json，绝不计入 tests_*。详见 ../blockers.json 与 test.log。"
 }
